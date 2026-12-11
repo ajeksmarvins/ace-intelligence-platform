@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ace-platform-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ace_platform}
+      POSTGRES_USER: ${POSTGRES_USER:-ace_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-this-local-password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ace_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ace_app} -d ${POSTGRES_DB:-ace_platform}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ace_postgres_data:
